@@ -27,7 +27,7 @@ For a technical requirement, ask why and record only the real need behind it. Fo
 
 ## Goals
 
-- 玩家以一个普通同班同学的身份，从旁观者逐步被卷进 NERV 的事，亲历 EVA TV 前段的主线剧情。
+- 玩家以一个普通同班同学的身份，从旁观者逐步被卷进 NERV 的事，亲历 EVA TV 全 26 集的主线剧情。
 - 通过文字与选项推进，剧中人物作为 NPC 与玩家互动。
 - 玩家的选择不改变主线大事件，但决定自己和这些人的关系、以及自己最终的身份。
 
@@ -39,6 +39,5 @@ For a technical requirement, ask why and record only the real need behind it. Fo
 - C4. 不使用原作角色图像，只靠文字、排版与抽象图形 — because 角色的形象与画面有版权。
 - C5. 进度存在浏览器本地，关掉再开能接着玩 — because 用户要求关掉后能接着玩。
 - C6. 一局十几二十分钟 — because 用户希望一局长度接近看一集动画。
-- C7. 初始版本先做前几集，做扎实 — because 用户要先把开头做好，而不是铺满全剧。
 
 ## Temporary

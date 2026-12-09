@@ -45,6 +45,13 @@ function show(id) {
   window.scrollTo(0, 0);
 }
 
+/* 从 "第 12 集" / "序" / "尾声" 里取集数 */
+function parseEp(ep) {
+  if (!ep) return 0;
+  const m = String(ep).match(/(\d+)/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+
 /* ---------------- 开场 ---------------- */
 function begin(playerName) {
   state.player = playerName || '同学';
@@ -60,10 +67,10 @@ function render() {
   const n = NODES[state.node];
   if (!n) { console.error('missing node', state.node); return; }
 
-  // 进度条：按剧情走过的大致比例
-  const all = Object.keys(NODES).length;
-  const done = Math.min(state.log.length, all);
-  const pct = Math.min(96, Math.round(done / all * 100));
+  // 进度：按「第几集 / 共 26 集」算，比按节点数直观
+  const epNum = parseEp(n.ep);
+  // 尾声没有集号，按满进度显示
+  const pct = n.ep === '尾声' ? 100 : (epNum ? Math.min(97, Math.round(epNum / 26 * 100)) : 2);
   $('progFill').style.width = pct + '%';
 
   // 集数 / 标题 / 地点
