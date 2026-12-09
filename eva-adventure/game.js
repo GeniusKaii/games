@@ -2,16 +2,25 @@
  * EVA 文字冒险 · 主逻辑
  * ============================================================ */
 import { NODES, START, AXES } from './story.js';
+import { BONDS, applyEffect, meetBond } from './bonds.js';
 
 const SAVE_KEY = 'eva-adventure-v1'; // C5：进度存在浏览器本地
 
 const $ = id => document.getElementById(id);
 
+function freshBonds() {
+  const b = {};
+  for (const k in BONDS) b[k] = 0;
+  return b;
+}
+
 const state = {
   node: START,
   player: '',
   axes: { sync: 0, nerv: 0, self: 0 },
+  bonds: freshBonds(),
   log: [],            // 走过的节点 id
+  visited: {},        // 重玩时用来标记「这条线没走过」
 };
 
 /* ---------------- 存档 C5 ---------------- */
@@ -19,7 +28,8 @@ function save() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       node: state.node, player: state.player,
-      axes: state.axes, log: state.log.slice(-200),
+      axes: state.axes, bonds: state.bonds,
+      log: state.log.slice(-200),
     }));
   } catch (e) { /* 隐私模式下写不进去，忽略 */ }
 }
@@ -57,6 +67,7 @@ function begin(playerName) {
   state.player = playerName || '同学';
   state.node = START;
   state.axes = { sync: 0, nerv: 0, self: 0 };
+  state.bonds = freshBonds();
   state.log = [];
   render();
   show('v-game');
@@ -90,14 +101,15 @@ function render() {
     body.appendChild(p);
   });
 
-  // 选项
+  // 选项：按条件过滤掉不满足的支线
   const box = $('scChoices');
   box.innerHTML = '';
 
   if (n.ending) {
     renderEnding(n, box);
   } else {
-    n.choices.forEach((c, i) => {
+    const usable = n.choices.filter(c => meetBond(state.bonds, c.need));
+    usable.forEach((c, i) => {
       const b = document.createElement('button');
       b.className = 'choice';
       b.style.animationDelay = (Math.min(n.text.length * 90, 900) + 120 + i * 110) + 'ms';
@@ -108,18 +120,15 @@ function render() {
     });
   }
 
-  // 三条倾向线
+  // 三条倾向
   renderAxes();
   save(); // C5
 }
 
 function pick(c) {
-  // 记录倾向
-  if (c.e) {
-    for (const k in c.e) {
-      if (k in state.axes) state.axes[k] += c.e[k];
-    }
-  }
+  // 记录倾向与亲近度
+  applyEffect(state.axes, state.bonds, c.e);
+  state.visited[state.node] = true;
   state.log.push(state.node);
   state.node = c.to;
   render();
@@ -129,7 +138,7 @@ function pick(c) {
 function renderAxes() {
   const box = $('axes');
   box.innerHTML = '';
-  const max = 40; // 只用于条的长度，不是上限
+  const max = 40;
   for (const k in AXES) {
     const v = state.axes[k] || 0;
     const w = Math.max(0, Math.min(100, v / max * 100));
@@ -140,31 +149,47 @@ function renderAxes() {
       '<span class="ax-bar"><i style="width:' + w.toFixed(0) + '%"></i></span>';
     box.appendChild(row);
   }
+
+  // 亲近度最高的那个人
+  let top = null, topV = 0;
+  for (const k in state.bonds) {
+    if (state.bonds[k] > topV) { topV = state.bonds[k]; top = k; }
+  }
+  if (top) {
+    const row = document.createElement('div');
+    row.className = 'axis axis-bond';
+    row.innerHTML = '<span class="ax-name">最近</span><span class="ax-who">' + BONDS[top] + '</span>';
+    box.appendChild(row);
+  }
 }
 
 /* ---------------- 结局 ---------------- */
 function renderEnding(n, box) {
   const s = state.axes;
 
-  // 结局摘要：三条倾向里最高的那条
-  let main = 'self';
-  if (s.sync >= s.nerv && s.sync >= s.self) main = 'sync';
-  else if (s.nerv >= s.sync && s.nerv >= s.self) main = 'nerv';
-
   const note = $('endNote');
   note.hidden = false;
+
+  // 亲近度最高的人
+  let top = null, topV = 0;
+  for (const k in state.bonds) {
+    if (state.bonds[k] > topV) { topV = state.bonds[k]; top = k; }
+  }
+
   note.innerHTML =
     '<p class="end-line">' + escapeHtml(state.player) + '，你走到了这里。</p>' +
-    '<p class="end-sub">你与他们的距离：' + s.sync + '　你在故事里的知情：' + s.nerv + '　你守住自己：' + s.self + '</p>';
+    '<p class="end-sub">同行 ' + s.sync + '　知情 ' + s.nerv + '　自持 ' + s.self +
+    (top ? '　最近的人：' + BONDS[top] : '') + '</p>';
 
   const b1 = document.createElement('button');
   b1.className = 'choice';
   b1.innerHTML = '<span class="ck">A</span><span class="ct"></span>';
-  b1.querySelector('.ct').textContent = '从头再玩一次';
+  b1.querySelector('.ct').textContent = '从头再玩一次（这次走另一条线）';
   b1.addEventListener('click', () => {
     clearSave();
     state.node = START;
     state.axes = { sync: 0, nerv: 0, self: 0 };
+    state.bonds = freshBonds();
     state.log = [];
     render();
   });
@@ -173,9 +198,7 @@ function renderEnding(n, box) {
   b2.className = 'choice';
   b2.innerHTML = '<span class="ck">B</span><span class="ct"></span>';
   b2.querySelector('.ct').textContent = '回到标题';
-  b2.addEventListener('click', () => {
-    show('v-title');
-  });
+  b2.addEventListener('click', () => show('v-title'));
 
   box.appendChild(b1);
   box.appendChild(b2);
@@ -209,6 +232,7 @@ if (saved) {
     state.node = saved.node;
     state.player = saved.player || '同学';
     state.axes = saved.axes || { sync: 0, nerv: 0, self: 0 };
+    state.bonds = saved.bonds || freshBonds();
     state.log = saved.log || [];
     render();
     show('v-game');

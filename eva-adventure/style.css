@@ -326,3 +326,11 @@ body { min-height: 100vh; }
   .choice { font-size: 15px; padding: 14px 12px 14px 14px; }
   .sc-title { font-size: 22px; }
 }
+
+/* 亲近度那一行 */
+.axis-bond { margin-top: 2px; }
+.ax-who {
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--purple-hi);
+}

@@ -1,4 +1,3 @@
-<!-- wish -->
 # AGENTS.md
 
 ## Rules
@@ -9,7 +8,7 @@ You know everything about the code and this project. The user knows only the rea
 
 **Reality.** Write code only for what is real: what the user said, what necessarily follows from it, and what you have seen yourself. Nothing else exists: no unmentioned users, attackers, load, devices, platforms, network conditions, future needs, past versions, or failures you haven't seen.
 
-**Declarations.** Only this file declares what must hold, and it is the only documentation in the repo. Write tests, validation and comments only for a constraint or a temporary entry, tagged with its number (e.g. `C2`, `T1`). If you can't name a number, don't write it. Goals have no numbers and can't be cited.
+**Declarations.** Only this file declares what must hold, and it is the only documentation in the repo. Write tests, validation and comments only for a constraint or a temporary entry, tagged with its number (e.g. `C2`). If you can't name a number, don't write it. Goals have no numbers and can't be cited.
 
 **Recording.** When the user explicitly tells you something, record only two kinds of things, in their words:
 - a wanted experience → Goals;
@@ -29,6 +28,7 @@ For a technical requirement, ask why and record only the real need behind it. Fo
 
 - 玩家以一个普通同班同学的身份，从旁观者逐步被卷进 NERV 的事，亲历 EVA TV 全 26 集的主线剧情。
 - 通过文字与选项推进，剧中人物作为 NPC 与玩家互动。
+- 点不同选项会走进不同的故事线：每集都有几条并行的支线，一次游玩只经历其中一条，重玩能看到没见过的场景。
 - 玩家的选择不改变主线大事件，但决定自己和这些人的关系、以及自己最终的身份。
 
 ## Constraints
@@ -38,6 +38,6 @@ For a technical requirement, ask why and record only the real need behind it. Fo
 - C3. 选择不改变主线大事件，只改变玩家的关系与身份 — because 用户要的是「大事件不变，但我的结局不同」。
 - C4. 不使用原作角色图像，只靠文字、排版与抽象图形 — because 角色的形象与画面有版权。
 - C5. 进度存在浏览器本地，关掉再开能接着玩 — because 用户要求关掉后能接着玩。
-- C6. 一局十几二十分钟 — because 用户希望一局长度接近看一集动画。
+- C6. 一次通关约二十分钟 — because 用户希望一局长度接近看一集动画，加了支线也不许变长。
 
 ## Temporary
