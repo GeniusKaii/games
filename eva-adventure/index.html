@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第三新东京市 · 一个普通同学</title>
+<meta name="description" content="以 EVA TV 版剧情为主线的文字冒险，你是班上的一个普通同学。">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta name="theme-color" content="#0b0a10">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 顶部进度条 -->
+<div class="prog"><i id="progFill"></i></div>
+
+<!-- ==================== 标题页 ==================== -->
+<section class="view on" id="v-title">
+  <div class="wrap">
+    <div class="kicker">NEON GENESIS EVANGELION</div>
+    <h1 class="title">一个普通同学</h1>
+    <p class="sub">第三新东京市 · 市立第一中学</p>
+
+    <div class="panel">
+      <p class="ask">你叫什么名字？</p>
+      <input id="nameIn" class="name-in" type="text" maxlength="12"
+             placeholder="输入你的名字" autocomplete="off" spellcheck="false">
+      <button class="btn" id="btnStart">开始</button>
+
+      <div class="resume" id="resumeBox" hidden>
+        <p class="resume-t">上次的进度</p>
+        <p class="resume-i" id="resumeInfo"></p>
+        <button class="btn ghost" id="btnResume">继续上次</button>
+      </div>
+    </div>
+
+    <p class="note">本作以《新世纪福音战士》TV 版剧情为主线，为非营利同人二次创作。<br>不使用原作图像，进度只存在你自己的浏览器里。</p>
+  </div>
+</section>
+
+<!-- ==================== 游戏页 ==================== -->
+<section class="view" id="v-game">
+  <div class="wrap game">
+    <div class="scene-head">
+      <div class="ep" id="epTag"></div>
+      <h2 class="sc-title" id="scTitle"></h2>
+      <p class="sc-place" id="scPlace"></p>
+      <p class="sc-who" id="scWho"></p>
+    </div>
+
+    <div class="scene-text" id="scText"></div>
+
+    <div class="end-note" id="endNote" hidden></div>
+
+    <div class="choices" id="scChoices"></div>
+
+    <div class="axes" id="axes"></div>
+
+    <div class="foot">
+      <button class="tiny-btn" id="btnTitle">← 标题</button>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
