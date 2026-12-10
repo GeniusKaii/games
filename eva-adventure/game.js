@@ -2,9 +2,11 @@
  * EVA 文字冒险 · 主逻辑
  * ============================================================ */
 import { NODES, START, AXES } from './story.js';
-import { BONDS, applyEffect, meetBond } from './bonds.js';
+import { BONDS, applyEffect } from './bonds.js';
+import { artSvg } from './art.js';
+import { freshSelf, applySelf, canTake, ITEM_NAMES } from './self.js';
 
-const SAVE_KEY = 'eva-adventure-v1'; // C5：进度存在浏览器本地
+const SAVE_KEY = 'eva-adventure-v2'; // C5：进度存在浏览器本地
 
 const $ = id => document.getElementById(id);
 
@@ -19,8 +21,8 @@ const state = {
   player: '',
   axes: { sync: 0, nerv: 0, self: 0 },
   bonds: freshBonds(),
-  log: [],            // 走过的节点 id
-  visited: {},        // 重玩时用来标记「这条线没走过」
+  self: freshSelf(),
+  log: [],
 };
 
 /* ---------------- 存档 C5 ---------------- */
@@ -28,10 +30,10 @@ function save() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       node: state.node, player: state.player,
-      axes: state.axes, bonds: state.bonds,
+      axes: state.axes, bonds: state.bonds, self: state.self,
       log: state.log.slice(-200),
     }));
-  } catch (e) { /* 隐私模式下写不进去，忽略 */ }
+  } catch (e) {}
 }
 
 function load() {
@@ -55,7 +57,6 @@ function show(id) {
   window.scrollTo(0, 0);
 }
 
-/* 从 "第 12 集" / "序" / "尾声" 里取集数 */
 function parseEp(ep) {
   if (!ep) return 0;
   const m = String(ep).match(/(\d+)/);
@@ -68,27 +69,36 @@ function begin(playerName) {
   state.node = START;
   state.axes = { sync: 0, nerv: 0, self: 0 };
   state.bonds = freshBonds();
+  state.self = freshSelf();
   state.log = [];
   render();
   show('v-game');
 }
 
-/* ---------------- 渲染一场戏 ---------------- */
+/* ---------------- 渲染 ---------------- */
 function render() {
   const n = NODES[state.node];
   if (!n) { console.error('missing node', state.node); return; }
 
-  // 进度：按「第几集 / 共 26 集」算，比按节点数直观
   const epNum = parseEp(n.ep);
-  // 尾声没有集号，按满进度显示
   const pct = n.ep === '尾声' ? 100 : (epNum ? Math.min(97, Math.round(epNum / 26 * 100)) : 2);
   $('progFill').style.width = pct + '%';
 
-  // 集数 / 标题 / 地点
   $('epTag').textContent = n.ep || '';
   $('scTitle').textContent = n.title || '';
   $('scPlace').textContent = n.place || '';
   $('scWho').textContent = n.who ? '出场：' + n.who : '';
+
+  // 插图
+  const artBox = $('scArt');
+  const svg = n.art ? artSvg(n.art) : '';
+  if (svg) {
+    artBox.innerHTML = svg;
+    artBox.hidden = false;
+  } else {
+    artBox.innerHTML = '';
+    artBox.hidden = true;
+  }
 
   // 正文
   const body = $('scText');
@@ -101,14 +111,14 @@ function render() {
     body.appendChild(p);
   });
 
-  // 选项：按条件过滤掉不满足的支线
+  // 选项：过滤门槛
   const box = $('scChoices');
   box.innerHTML = '';
 
   if (n.ending) {
     renderEnding(n, box);
   } else {
-    const usable = n.choices.filter(c => meetBond(state.bonds, c.need));
+    const usable = n.choices.filter(c => canTake(state.self, state.bonds, c.need));
     usable.forEach((c, i) => {
       const b = document.createElement('button');
       b.className = 'choice';
@@ -120,24 +130,24 @@ function render() {
     });
   }
 
-  // 三条倾向
-  renderAxes();
-  save(); // C5
+  renderStatus();
+  save();
 }
 
 function pick(c) {
-  // 记录倾向与亲近度
   applyEffect(state.axes, state.bonds, c.e);
-  state.visited[state.node] = true;
+  applySelf(state.self, c.e);
   state.log.push(state.node);
   state.node = c.to;
   render();
 }
 
-/* ---------------- 倾向展示 ---------------- */
-function renderAxes() {
+/* ---------------- 状态栏 ---------------- */
+function renderStatus() {
   const box = $('axes');
   box.innerHTML = '';
+
+  // 三条倾向
   const max = 40;
   for (const k in AXES) {
     const v = state.axes[k] || 0;
@@ -150,7 +160,7 @@ function renderAxes() {
     box.appendChild(row);
   }
 
-  // 亲近度最高的那个人
+  // 最亲近的人
   let top = null, topV = 0;
   for (const k in state.bonds) {
     if (state.bonds[k] > topV) { topV = state.bonds[k]; top = k; }
@@ -161,16 +171,33 @@ function renderAxes() {
     row.innerHTML = '<span class="ax-name">最近</span><span class="ax-who">' + BONDS[top] + '</span>';
     box.appendChild(row);
   }
+
+  // 名声
+  const st = state.self.standing;
+  if (st !== 0) {
+    const row = document.createElement('div');
+    row.className = 'axis axis-bond';
+    const label = st >= 2 ? '被接纳' : st <= -2 ? '被排斥' : '说不清';
+    row.innerHTML = '<span class="ax-name">风评</span><span class="ax-who">' + label + '</span>';
+    box.appendChild(row);
+  }
+
+  // 身上带着的东西
+  if (state.self.carries.length) {
+    const row = document.createElement('div');
+    row.className = 'axis axis-items';
+    const names = state.self.carries.map(k => ITEM_NAMES[k] || k);
+    row.innerHTML = '<span class="ax-name">身上</span><span class="ax-who">' + names.join('、') + '</span>';
+    box.appendChild(row);
+  }
 }
 
 /* ---------------- 结局 ---------------- */
 function renderEnding(n, box) {
   const s = state.axes;
-
   const note = $('endNote');
   note.hidden = false;
 
-  // 亲近度最高的人
   let top = null, topV = 0;
   for (const k in state.bonds) {
     if (state.bonds[k] > topV) { topV = state.bonds[k]; top = k; }
@@ -179,7 +206,9 @@ function renderEnding(n, box) {
   note.innerHTML =
     '<p class="end-line">' + escapeHtml(state.player) + '，你走到了这里。</p>' +
     '<p class="end-sub">同行 ' + s.sync + '　知情 ' + s.nerv + '　自持 ' + s.self +
-    (top ? '　最近的人：' + BONDS[top] : '') + '</p>';
+    (top ? '　最近的人：' + BONDS[top] : '') +
+    (state.self.carries.length ? '　身上还带着：' + state.self.carries.map(k => ITEM_NAMES[k] || k).join('、') : '') +
+    '</p>';
 
   const b1 = document.createElement('button');
   b1.className = 'choice';
@@ -190,6 +219,7 @@ function renderEnding(n, box) {
     state.node = START;
     state.axes = { sync: 0, nerv: 0, self: 0 };
     state.bonds = freshBonds();
+    state.self = freshSelf();
     state.log = [];
     render();
   });
@@ -233,6 +263,7 @@ if (saved) {
     state.player = saved.player || '同学';
     state.axes = saved.axes || { sync: 0, nerv: 0, self: 0 };
     state.bonds = saved.bonds || freshBonds();
+    state.self = saved.self || freshSelf();
     state.log = saved.log || [];
     render();
     show('v-game');

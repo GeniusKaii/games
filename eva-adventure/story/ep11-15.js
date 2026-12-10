@@ -13,7 +13,7 @@ export const NODES = {
 
   /* ================= 第 11 集 ================= */
   ep11_start: {
-    ep: '第 11 集', title: '静止した闇の中で', place: '第三新东京市 · 教室（夜）', who: '铃原冬二 / 相田剑介',
+    ep: '第 11 集', title: '静止した闇の中で', place: '第三新东京市 · 教室（夜）', who: '铃原冬二 / 相田剑介', art: 'class',
     text: [
       '那天晚上，学校有补习。',
       '「停电？」「不可能吧。」「手机也没信号。」',
@@ -27,7 +27,7 @@ export const NODES = {
   },
 
   black_corridor: {
-    ep: '第 11 集', title: '备用电', place: '第三新东京市 · 校舍走廊（夜）', who: '铃原冬二 / 班主任',
+    ep: '第 11 集', title: '备用电', place: '第三新东京市 · 校舍走廊（夜）', who: '铃原冬二 / 班主任', art: 'hall',
     text: [
       '班主任举着手机，用屏幕那一点光照路。',
       '「停电的时候，学校有备用电。」他说，「备用电也没了，才叫停电。」',
@@ -40,7 +40,7 @@ export const NODES = {
   },
 
   black_window: {
-    ep: '第 11 集', title: '还剩一点光', place: '第三新东京市 · 教室窗边（夜）', who: '',
+    ep: '第 11 集', title: '还剩一点光', place: '第三新东京市 · 教室窗边（夜）', who: '', art: 'class',
     text: [
       '你摸到窗边，把手贴在玻璃上。',
       '山那边有一小块地方亮着。很暗，但一直在。',
@@ -53,7 +53,7 @@ export const NODES = {
   },
 
   black_find_shinji: {
-    ep: '第 11 集', title: '空位置', place: '第三新东京市 · 教室（夜）', who: '铃原冬二',
+    ep: '第 11 集', title: '空位置', place: '第三新东京市 · 教室（夜）', who: '铃原冬二', art: 'class',
     text: [
       '你摸回座位，一排一排往碇真嗣那边挪。',
       '「别找了。」冬二在黑暗里说。',
@@ -66,7 +66,7 @@ export const NODES = {
   },
 
   black_ground: {
-    ep: '第 11 集', title: '坡道上', place: '第三新东京市 · 校门外的坡道（夜）', who: '相田剑介',
+    ep: '第 11 集', title: '坡道上', place: '第三新东京市 · 校门外的坡道（夜）', who: '相田剑介', art: 'moon',
     text: [
       '「这个拍不下来，」他说，「太黑了。」',
       '「那边是 NERV，」剑介说，「我爸今晚没回来。」',
@@ -79,7 +79,7 @@ export const NODES = {
   },
 
   black_shelter: {
-    ep: '第 11 集', title: '七十二小时', place: '第三新东京市 · 地下避难所', who: '铃原冬二 / 相田剑介',
+    ep: '第 11 集', title: '七十二小时', place: '第三新东京市 · 地下避难所', who: '铃原冬二 / 相田剑介', art: 'nerv',
     text: [
       '避难所在学校下面很深的地方。',
       '「这灯是应急的，」冬二说，「能用七十二小时。」',
@@ -92,7 +92,7 @@ export const NODES = {
   },
 
   black_voice: {
-    ep: '第 11 集', title: '没有照明', place: '第三新东京市 · 地下避难所', who: '相田剑介',
+    ep: '第 11 集', title: '没有照明', place: '第三新东京市 · 地下避难所', who: '相田剑介', art: 'nerv',
     text: [
       '「……外部电源全部切断。」',
       '「没有照明。重复，没有照明。」',
@@ -120,7 +120,7 @@ export const NODES = {
 
   /* ================= 第 12 集 ================= */
   ep12_start: {
-    ep: '第 12 集', title: '奇跡の価値は', place: '第三新东京市 · 教室', who: '相田剑介',
+    ep: '第 12 集', title: '奇跡の価値は', place: '第三新东京市 · 教室', who: '相田剑介', art: 'class',
     text: [
       '「它在掉东西，」剑介说。',
       '「全体学生，立即进入地下避难设施。」',
@@ -134,7 +134,7 @@ export const NODES = {
   },
 
   sky_watch: {
-    ep: '第 12 集', title: '它在量', place: '第三新东京市 · 天台', who: '',
+    ep: '第 12 集', title: '它在量', place: '第三新东京市 · 天台', who: '', art: 'plain',
     text: [
       '你上去的时候风很大，天还是那种一丝云都没有的蓝。',
       '它每隔一段时间，往下面扔一个东西。',
@@ -147,7 +147,7 @@ export const NODES = {
   },
 
   sky_find_touji: {
-    ep: '第 12 集', title: '这一次不会了', place: '第三新东京市 · 校舍', who: '铃原冬二',
+    ep: '第 12 集', title: '这一次不会了', place: '第三新东京市 · 校舍', who: '铃原冬二', art: 'hall',
     text: [
       '「她自己走不快。」他说。看见你，也没多解释。',
       '「上次那种时候，她就是在楼梯上被踩的。」',
@@ -160,7 +160,7 @@ export const NODES = {
   },
 
   sky_evacuate: {
-    ep: '第 12 集', title: '落点', place: '第三新东京市 · 地下避难所', who: '铃原冬二 / 相田剑介',
+    ep: '第 12 集', title: '落点', place: '第三新东京市 · 地下避难所', who: '铃原冬二 / 相田剑介', art: 'nerv',
     text: [
       '这一次的避难所比上次满得多。',
       '「它在改，」冬二说，「它一直在改。」',
@@ -186,7 +186,7 @@ export const NODES = {
   },
 
   sky_hours: {
-    ep: '第 12 集', title: '不要抬头', place: '第三新东京市 · 地下避难所', who: '相田剑介',
+    ep: '第 12 集', title: '不要抬头', place: '第三新东京市 · 地下避难所', who: '相田剑介', art: 'nerv',
     text: [
       '一个小时。两个小时。',
       '避难所里没人说话，只有上面偶尔传来的闷响。',
@@ -200,7 +200,7 @@ export const NODES = {
   },
 
   sky_catch: {
-    ep: '第 12 集', title: '十秒', place: '第三新东京市 · 地下避难所', who: '',
+    ep: '第 12 集', title: '十秒', place: '第三新东京市 · 地下避难所', who: '', art: 'nerv',
     text: [
       '光从天花板和墙的接缝里透进来，白得让整个房间没有影子。',
       '不是爆炸的声音。是很长、很低的一声，像有东西被按在了地上。',
@@ -213,7 +213,7 @@ export const NODES = {
   },
 
   sky_after: {
-    ep: '第 12 集', title: '有点烫', place: '第三新东京市 · 教室（第二天）', who: '碇真嗣',
+    ep: '第 12 集', title: '有点烫', place: '第三新东京市 · 教室（第二天）', who: '碇真嗣', art: 'class',
     text: [
       '「你的手怎么了？」',
       '「嗯。」他把手往袖子里收了收，「接住的时候，有点烫。」',
@@ -227,7 +227,7 @@ export const NODES = {
 
   /* ================= 第 13 集 ================= */
   ep13_start: {
-    ep: '第 13 集', title: '使徒、侵入', place: '第三新东京市 · 教室', who: '相田剑介',
+    ep: '第 13 集', title: '使徒、侵入', place: '第三新东京市 · 教室', who: '相田剑介', art: 'class',
     text: [
       '通知上写的是「设施检修」。',
       '「嗯。今天早上我妈让我送衣服过去。」他停了一下，「我一个人不太想去。」',
@@ -241,7 +241,7 @@ export const NODES = {
   },
 
   net_ask: {
-    ep: '第 13 集', title: '别来', place: '第三新东京市 · 教室', who: '相田剑介',
+    ep: '第 13 集', title: '别来', place: '第三新东京市 · 教室', who: '相田剑介', art: 'class',
     text: [
       '「不知道，」剑介说，「以前可以，去前厅登记就行。」',
       '「以前我爸还会带我去食堂。」',
@@ -267,7 +267,7 @@ export const NODES = {
   },
 
   net_go: {
-    ep: '第 13 集', title: '三道卡口', place: '第三新东京市 · 通往 NERV 的车', who: '相田剑介',
+    ep: '第 13 集', title: '三道卡口', place: '第三新东京市 · 通往 NERV 的车', who: '相田剑介', art: 'nerv',
     text: [
       '车是往山里开的。',
       '「这个是我爸的备用卡，」他说，「他说过，万一。」',
@@ -280,7 +280,7 @@ export const NODES = {
   },
 
   net_lobby: {
-    ep: '第 13 集', title: '前厅', place: '第三新东京市 · NERV 前厅', who: '相田剑介',
+    ep: '第 13 集', title: '前厅', place: '第三新东京市 · NERV 前厅', who: '相田剑介', art: 'nerv',
     text: [
       '「今天不能进。」他说。',
       '「我把衣服放这儿就行。」剑介说。',
@@ -293,7 +293,7 @@ export const NODES = {
   },
 
   net_fragment: {
-    ep: '第 13 集', title: '门没关严', place: '第三新东京市 · NERV 走廊', who: '相田剑介',
+    ep: '第 13 集', title: '门没关严', place: '第三新东京市 · NERV 走廊', who: '相田剑介', art: 'hall',
     text: [
       '有人叫了一个名字：「赤木博士。」',
       '「MAGI 的隔离还剩多少时间？」',
@@ -306,7 +306,7 @@ export const NODES = {
   },
 
   net_wait: {
-    ep: '第 13 集', title: '没有人跑', place: '第三新东京市 · NERV 家属等候区', who: '相田剑介',
+    ep: '第 13 集', title: '没有人跑', place: '第三新东京市 · NERV 家属等候区', who: '相田剑介', art: 'nerv',
     text: [
       '等候区有六把椅子，一台自动贩卖机，一盏一直没灭的灯。',
       '剑介把书包抱着，睡着了，头一点一点。',
@@ -319,7 +319,7 @@ export const NODES = {
   },
 
   net_father: {
-    ep: '第 13 集', title: '结束了', place: '第三新东京市 · NERV 前厅', who: '相田剑介 / 剑介的父亲',
+    ep: '第 13 集', title: '结束了', place: '第三新东京市 · NERV 前厅', who: '相田剑介 / 剑介的父亲', art: 'nerv',
     text: [
       '剑介的父亲是凌晨出来的。',
       '「爸爸。」剑介站起来。',
@@ -346,7 +346,7 @@ export const NODES = {
 
   /* ================= 第 14 集 ================= */
   ep14_start: {
-    ep: '第 14 集', title: 'ゼーレ、魂の座', place: '第三新东京市 · 你的房间（夜）', who: '',
+    ep: '第 14 集', title: 'ゼーレ、魂の座', place: '第三新东京市 · 你的房间（夜）', who: '', art: 'moon',
     text: [
       '那天晚上你没有睡。',
       '一张地图，上面画了很多圈。',
@@ -360,7 +360,7 @@ export const NODES = {
   },
 
   mem_first: {
-    ep: '第 14 集', title: '没有影子', place: '第三新东京市 · 你的房间（夜）', who: '',
+    ep: '第 14 集', title: '没有影子', place: '第三新东京市 · 你的房间（夜）', who: '', art: 'moon',
     text: [
       '录像一开始是抖的，画面里只有半边天。',
       '「我怕得要死。」画面外的声音说。',
@@ -374,7 +374,7 @@ export const NODES = {
   },
 
   mem_people: {
-    ep: '第 14 集', title: '记下来的都是别人', place: '第三新东京市 · 你的房间（夜）', who: '',
+    ep: '第 14 集', title: '记下来的都是别人', place: '第三新东京市 · 你的房间（夜）', who: '', art: 'moon',
     text: [
       '「天台。他说这里没有云。」',
       '「车站。她说她可能不会活很久。」',
@@ -387,7 +387,7 @@ export const NODES = {
   },
 
   mem_place: {
-    ep: '第 14 集', title: '自己判断', place: '第三新东京市 · 你的房间（夜）', who: '',
+    ep: '第 14 集', title: '自己判断', place: '第三新东京市 · 你的房间（夜）', who: '', art: 'moon',
     text: [
       '是那天晚上收音机里的那句话。',
       '「没有照明。重复，没有照明。」',
@@ -400,7 +400,7 @@ export const NODES = {
   },
 
   mem_news: {
-    ep: '第 14 集', title: '只拍到他们的手', place: '第三新东京市 · 你的房间（夜）', who: '',
+    ep: '第 14 集', title: '只拍到他们的手', place: '第三新东京市 · 你的房间（夜）', who: '', art: 'moon',
     text: [
       '电视开着，声音很小。',
       '「人类补完委员会」。',
@@ -413,7 +413,7 @@ export const NODES = {
   },
 
   mem_quiet: {
-    ep: '第 14 集', title: '没有人要求你保密', place: '第三新东京市 · 你的房间（夜）', who: '',
+    ep: '第 14 集', title: '没有人要求你保密', place: '第三新东京市 · 你的房间（夜）', who: '', art: 'moon',
     text: [
       '你把东西全部收进抽屉。',
       '收完又打开，把录像带拿出来，塞到更里面的地方。',
@@ -426,7 +426,7 @@ export const NODES = {
   },
 
   ep14_end: {
-    ep: '第 14 集', title: '谁不睡觉', place: '第三新东京市 · 教室（第二天）', who: '铃原冬二 / 相田剑介 / 碇真嗣 / 绫波丽',
+    ep: '第 14 集', title: '谁不睡觉', place: '第三新东京市 · 教室（第二天）', who: '铃原冬二 / 相田剑介 / 碇真嗣 / 绫波丽', art: 'class',
     text: [
       '第二天你起晚了，跑着去学校。',
       '冬二在讲昨天电视里的比赛。',
@@ -493,7 +493,7 @@ export const NODES = {
   },
 
   grave_after: {
-    ep: '第 15 集', title: '车站', place: '第三新东京市 · 回程的车站', who: '碇真嗣',
+    ep: '第 15 集', title: '车站', place: '第三新东京市 · 回程的车站', who: '碇真嗣', art: 'city',
     text: [
       '「你也来这边？」',
       '「刚才那个，是我父亲。」',
@@ -506,7 +506,7 @@ export const NODES = {
   },
 
   grave_answer: {
-    ep: '第 15 集', title: '没见过她', place: '第三新东京市 · 车站', who: '碇真嗣',
+    ep: '第 15 集', title: '没见过她', place: '第三新东京市 · 车站', who: '碇真嗣', art: 'city',
     text: [
       '「我母亲的。」他说。',
       '「不用，」他说，「我没见过她。」',
@@ -519,7 +519,7 @@ export const NODES = {
   },
 
   ritsu_hear: {
-    ep: '第 15 集', title: '很早就放心', place: '第三新东京市 · 车站旁的便利店', who: '',
+    ep: '第 15 集', title: '很早就放心', place: '第三新东京市 · 车站旁的便利店', who: '', art: 'city',
     text: [
       '走廊上门没关严，你听见里面有人在说话。',
       '「赤木博士今天又没走。」',

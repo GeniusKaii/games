@@ -23,7 +23,7 @@ export const NODES = {
 
   /* --- A 线：直接问 --- */
   ep4_a1: {
-    ep: '第 4 集', title: '离开', place: '第三新东京市 · 教室', who: '碇真嗣',
+    ep: '第 4 集', title: '离开', place: '第三新东京市 · 教室', who: '碇真嗣', art: 'class',
     text: [
       '「我住的地方要退掉了，」他说，「是借住别人家。」',
       '「然后呢？」',
@@ -39,7 +39,7 @@ export const NODES = {
   },
 
   ep4_a2: {
-    ep: '第 4 集', title: '反正都没人在意', place: '第三新东京市 · 教室', who: '碇真嗣',
+    ep: '第 4 集', title: '反正都没人在意', place: '第三新东京市 · 教室', who: '碇真嗣', art: 'class',
     text: [
       '「没有，」他说。',
       '雨还在下。',
@@ -52,7 +52,7 @@ export const NODES = {
   },
 
   ep4_a3: {
-    ep: '第 4 集', title: '我在意', place: '第三新东京市 · 教室', who: '碇真嗣',
+    ep: '第 4 集', title: '我在意', place: '第三新东京市 · 教室', who: '碇真嗣', art: 'class',
     text: [
       '他转过头。',
       '「你说什么？」',
@@ -69,7 +69,7 @@ export const NODES = {
 
   /* --- B 线：等他开口 --- */
   ep4_b1: {
-    ep: '第 4 集', title: '沉默的雨', place: '第三新东京市 · 教室', who: '碇真嗣',
+    ep: '第 4 集', title: '沉默的雨', place: '第三新东京市 · 教室', who: '碇真嗣', art: 'class',
     text: [
       '你没有接话。',
       '雨打在塑料布补的窗户上，声音很闷。',
@@ -85,7 +85,7 @@ export const NODES = {
   },
 
   ep4_b2: {
-    ep: '第 4 集', title: '他要走', place: '第三新东京市 · 教室', who: '碇真嗣',
+    ep: '第 4 集', title: '他要走', place: '第三新东京市 · 教室', who: '碇真嗣', art: 'class',
     text: [
       '「不知道去哪，」他说，「反正这里也不是我的地方。」',
       '「什么地方才是你的？」',
@@ -101,7 +101,7 @@ export const NODES = {
 
   /* --- C 线：叫冬二 --- */
   ep4_c1: {
-    ep: '第 4 集', title: '叫回冬二', place: '第三新东京市 · 走廊', who: '铃原冬二 / 碇真嗣',
+    ep: '第 4 集', title: '叫回冬二', place: '第三新东京市 · 走廊', who: '铃原冬二 / 碇真嗣', art: 'hall',
     text: [
       '你在走廊上找到冬二，把他说的事讲了一遍。',
       '冬二听完，脸沉下来。',
@@ -115,7 +115,7 @@ export const NODES = {
   },
 
   ep4_c2: {
-    ep: '第 4 集', title: '三个人', place: '第三新东京市 · 教室', who: '铃原冬二 / 碇真嗣',
+    ep: '第 4 集', title: '三个人', place: '第三新东京市 · 教室', who: '铃原冬二 / 碇真嗣', art: 'class',
     text: [
       '冬二站在门口，没有进去。',
       '「喂。」',
@@ -131,7 +131,7 @@ export const NODES = {
   },
 
   ep4_join: {
-    ep: '第 4 集', title: '雨停了', place: '第三新东京市 · 教室', who: '碇真嗣',
+    ep: '第 4 集', title: '雨停了', place: '第三新东京市 · 教室', who: '碇真嗣', art: 'class',
     text: [
       '雨停的时候，天已经黑了。',
       '他站起来，把书包背上。',
@@ -148,7 +148,7 @@ export const NODES = {
 
   /* ================= 第 5 集 ================= */
   ep5_start: {
-    ep: '第 5 集', title: 'レイ、心のむこうに', place: '第三新东京市 · 车站', who: '绫波丽',
+    ep: '第 5 集', title: 'レイ、心のむこうに', place: '第三新东京市 · 车站', who: '绫波丽', art: 'city',
     text: [
       '这天放学，你在车站看见了绫波丽。',
       '她站在站台上，一个人，没有等车的意思——因为车来了她也没上。',
@@ -163,7 +163,7 @@ export const NODES = {
 
   /* --- A 线：站在一起 --- */
   ep5_a1: {
-    ep: '第 5 集', title: '站台', place: '第三新东京市 · 车站', who: '绫波丽',
+    ep: '第 5 集', title: '站台', place: '第三新东京市 · 车站', who: '绫波丽', art: 'city',
     text: [
       '你走过去。她看了你一眼。',
       '「你也坐这趟车。」',
@@ -179,7 +179,7 @@ export const NODES = {
   },
 
   ep5_a2: {
-    ep: '第 5 集', title: '我在想', place: '第三新东京市 · 车站', who: '绫波丽',
+    ep: '第 5 集', title: '我在想', place: '第三新东京市 · 车站', who: '绫波丽', art: 'city',
     text: [
       '「我在想，」她说。',
       '「想什么？」',
@@ -194,7 +194,7 @@ export const NODES = {
   },
 
   ep5_a3: {
-    ep: '第 5 集', title: '可能不会活很久', place: '第三新东京市 · 车站', who: '绫波丽',
+    ep: '第 5 集', title: '可能不会活很久', place: '第三新东京市 · 车站', who: '绫波丽', art: 'city',
     text: [
       '「我可能不会活很久。」',
       '她说得很平静，像在说天气。',
@@ -209,7 +209,7 @@ export const NODES = {
   },
 
   ep5_a4: {
-    ep: '第 5 集', title: '别去', place: '第三新东京市 · 车站', who: '绫波丽',
+    ep: '第 5 集', title: '别去', place: '第三新东京市 · 车站', who: '绫波丽', art: 'city',
     text: [
       '「别去。」',
       '她转头看你，这次看得很久。',
@@ -225,7 +225,7 @@ export const NODES = {
 
   /* --- B 线：远远看着 --- */
   ep5_b1: {
-    ep: '第 5 集', title: '站台上的十分钟', place: '第三新东京市 · 车站', who: '绫波丽',
+    ep: '第 5 集', title: '站台上的十分钟', place: '第三新东京市 · 车站', who: '绫波丽', art: 'city',
     text: [
       '你在站台另一头停下。',
       '一列车进站，走了。她没有上。',
@@ -239,7 +239,7 @@ export const NODES = {
   },
 
   ep5_b2: {
-    ep: '第 5 集', title: '第四列车', place: '第三新东京市 · 车站', who: '绫波丽',
+    ep: '第 5 集', title: '第四列车', place: '第三新东京市 · 车站', who: '绫波丽', art: 'city',
     text: [
       '第四列车来的时候，她终于动了。',
       '但她没有上车，只是往前走了一步，又停住。',
@@ -253,7 +253,7 @@ export const NODES = {
 
   /* --- C 线：问碇 --- */
   ep5_c1: {
-    ep: '第 5 集', title: '关于绫波', place: '第三新东京市 · 教室', who: '碇真嗣',
+    ep: '第 5 集', title: '关于绫波', place: '第三新东京市 · 教室', who: '碇真嗣', art: 'class',
     text: [
       '「绫波？」碇愣了一下，「你为什么问她。」',
       '「她站在车站不动，站了很久。」',
@@ -267,7 +267,7 @@ export const NODES = {
   },
 
   ep5_c2: {
-    ep: '第 5 集', title: '他不想说', place: '第三新东京市 · 教室', who: '碇真嗣',
+    ep: '第 5 集', title: '他不想说', place: '第三新东京市 · 教室', who: '碇真嗣', art: 'class',
     text: [
       '「不好说，」他说。',
       '「是不想说，还是不能说？」',
@@ -282,7 +282,7 @@ export const NODES = {
   },
 
   ep5_join: {
-    ep: '第 5 集', title: '车来了', place: '第三新东京市 · 车站', who: '绫波丽',
+    ep: '第 5 集', title: '车来了', place: '第三新东京市 · 车站', who: '绫波丽', art: 'city',
     text: [
       '最后一列车进站。这一次她上了车。',
       '车门要关的时候，她回头看你。',

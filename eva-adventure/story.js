@@ -4,7 +4,8 @@
  * 各集分文件写，这里合并成一张图。
  * ============================================================ */
 
-import { NODES as EP01 } from './story/ep01-05.js';
+import { NODES as EP00 } from './story/ep00.js';
+import { NODES as EP01 } from './story/ep01.js';
 import { NODES as EP02_03 } from './story/ep02-03.js';
 import { NODES as EP04_05 } from './story/ep04-05.js';
 import { NODES as EP06_10 } from './story/ep06-10.js';
@@ -14,6 +15,7 @@ import { NODES as EP21_26 } from './story/ep21-26.js';
 import { NODES as EPILOGUE } from './story/epilogue.js';
 
 export const NODES = {
+  ...EP00,
   ...EP01,
   ...EP02_03,
   ...EP04_05,
