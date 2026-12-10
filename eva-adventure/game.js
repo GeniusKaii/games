@@ -5,6 +5,8 @@ import { NODES, START, AXES } from './story.js';
 import { BONDS, applyEffect } from './bonds.js';
 import { artSvg } from './art.js';
 import { freshSelf, applySelf, canTake, ITEM_NAMES } from './self.js';
+import { pickEnding } from './endings.js';
+import { saveShot } from './shot.js';
 
 const SAVE_KEY = 'eva-adventure-v2'; // C5：进度存在浏览器本地
 
@@ -138,6 +140,16 @@ function render() {
 function pick(c) {
   applyEffect(state.axes, state.bonds, c.e);
   applySelf(state.self, c.e);
+
+  // 记下这次陪了谁（结局要用）
+  if (c.e) {
+    for (const k in c.e) {
+      if (k.startsWith('b:') && c.e[k] > 0) {
+        state.self.lastWith = k.slice(2);
+      }
+    }
+  }
+
   state.log.push(state.node);
   state.node = c.to;
   render();
@@ -199,23 +211,43 @@ function renderEnding(n, box) {
   const note = $('endNote');
   note.hidden = false;
 
-  let top = null, topV = 0;
-  for (const k in state.bonds) {
-    if (state.bonds[k] > topV) { topV = state.bonds[k]; top = k; }
-  }
+  // 按羁绊挑结局
+  const end = pickEnding(state.bonds, state.self);
+  state.endKey = end.key;
 
+  // 结局标题 + 副标题
   note.innerHTML =
-    '<p class="end-line">' + escapeHtml(state.player) + '，你走到了这里。</p>' +
-    '<p class="end-sub">同行 ' + s.sync + '　知情 ' + s.nerv + '　自持 ' + s.self +
-    (top ? '　最近的人：' + BONDS[top] : '') +
-    (state.self.carries.length ? '　身上还带着：' + state.self.carries.map(k => ITEM_NAMES[k] || k).join('、') : '') +
-    '</p>';
+    '<p class="end-title">' + escapeHtml(end.title) + '</p>' +
+    '<p class="end-sub">' + escapeHtml(end.sub) + '</p>';
+
+  // 结局正文
+  const body = $('scText');
+  body.innerHTML = '';
+  end.text.forEach((line, i) => {
+    const p = document.createElement('p');
+    p.className = 'line';
+    p.textContent = line;
+    p.style.animationDelay = Math.min(i * 70, 1200) + 'ms';
+    body.appendChild(p);
+  });
+
+  // 落幕那一句
+  const close = document.createElement('p');
+  close.className = 'end-closing';
+  close.textContent = end.closing;
+  body.appendChild(close);
 
   const b1 = document.createElement('button');
   b1.className = 'choice';
   b1.innerHTML = '<span class="ck">A</span><span class="ct"></span>';
-  b1.querySelector('.ct').textContent = '从头再玩一次（这次走另一条线）';
-  b1.addEventListener('click', () => {
+  b1.querySelector('.ct').textContent = '保存这张成绩图';
+  b1.addEventListener('click', () => saveShot(end, state));
+
+  const b2 = document.createElement('button');
+  b2.className = 'choice';
+  b2.innerHTML = '<span class="ck">B</span><span class="ct"></span>';
+  b2.querySelector('.ct').textContent = '从头再玩一次（这次走另一条线）';
+  b2.addEventListener('click', () => {
     clearSave();
     state.node = START;
     state.axes = { sync: 0, nerv: 0, self: 0 };
@@ -225,14 +257,15 @@ function renderEnding(n, box) {
     render();
   });
 
-  const b2 = document.createElement('button');
-  b2.className = 'choice';
-  b2.innerHTML = '<span class="ck">B</span><span class="ct"></span>';
-  b2.querySelector('.ct').textContent = '回到标题';
-  b2.addEventListener('click', () => show('v-title'));
+  const b3 = document.createElement('button');
+  b3.className = 'choice';
+  b3.innerHTML = '<span class="ck">C</span><span class="ct"></span>';
+  b3.querySelector('.ct').textContent = '回到标题';
+  b3.addEventListener('click', () => show('v-title'));
 
   box.appendChild(b1);
   box.appendChild(b2);
+  box.appendChild(b3);
 }
 
 function escapeHtml(s) {

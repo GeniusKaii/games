@@ -357,3 +357,27 @@ body { min-height: 100vh; }
   letter-spacing: .02em;
   line-height: 1.6;
 }
+
+/* ---------- 结局页 ---------- */
+.end-title {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--purple-hi);
+  margin: 0 0 12px;
+}
+.end-sub {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--ink-dim);
+  margin: 0 0 8px;
+}
+.end-closing {
+  margin: 34px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.9;
+  color: var(--green, #3ddc97);
+}
