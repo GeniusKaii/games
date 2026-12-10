@@ -3,18 +3,19 @@
   const $ = s => document.querySelector(s);
   const ui={board:$('#board'),tray:$('#tray'),welcome:$('#welcome'),result:$('#result'),start:$('#startBtn'),next:$('#nextBtn'),retry:$('#retryBtn'),home:$('#homeBtn'),sound:$('#soundBtn'),progress:$('#progressBar'),left:$('#leftText'),level:$('#levelText'),toast:$('#toast'),undo:$('#undoBtn'),shuffle:$('#shuffleBtn'),remove:$('#removeBtn'),undoCount:$('#undoCount'),shuffleCount:$('#shuffleCount'),removeCount:$('#removeCount'),resultIcon:$('#resultIcon'),resultLabel:$('#resultLabel'),resultTitle:$('#resultTitle'),resultDesc:$('#resultDesc')};
 
-  const icons=['🌷','🍓','🧁','🍋','🌼','🍄','🍒','🦋','🍀','🐝','🍑','🌻'];
+  const icons=['🌷','🍓','🧁','🍋','🌼','🍄','🍒','🦋','🍀','🐝','🍑','🌻',
+               '🍇','🥝','🍬','🌵','🐞','🪻','🍩','🎀','🍉','🐳','🪷','🍭'];
 
   /* ------------------------------------------------------------
    * 关卡难度
-   *   第 1 关：能玩，容错高
-   *   第 2 关：槽只有 4 格，图案 11 种 —— 一格走错就满
-   *   第 3 关：槽 4 格，图案 12 种，塔更高
+   *   槽位统一 9 格：3 格用于三消，6 个备用位
+   *   难度靠「图案种类」和「牌堆密度」给，不靠压缩槽位
    * ---------------------------------------------------------- */
   const LEVELS = [
-    { layers: 0, kinds: 8,  tray: 7, tools: { undo:3, shuffle:2, remove:1 } },
-    { layers: 3, kinds: 11, tray: 4, tools: { undo:1, shuffle:1, remove:0 } },
-    { layers: 5, kinds: 12, tray: 4, tools: { undo:0, shuffle:1, remove:0 } },
+    { layers: 0, kinds: 8,  tray: 9, tools: { undo:3, shuffle:2, remove:1 } },
+    { layers: 3, kinds: 14, tray: 9, tools: { undo:2, shuffle:1, remove:1 } },
+    { layers: 5, kinds: 17, tray: 9, tools: { undo:1, shuffle:1, remove:0 } },
+    { layers: 7, kinds: 20, tray: 9, tools: { undo:1, shuffle:1, remove:0 } },
   ];
 
   let tiles=[],tray=[],history=[],level=1,total=0,locked=false,audio=null,muted=false,tools={undo:3,shuffle:2,remove:1};
@@ -55,6 +56,13 @@
         slots.push({x:base.x,y:base.y,z:2});
         slots.push({x:base.x,y:base.y,z:3});
         slots.push({x:base.x,y:base.y,z:0});
+      });
+    }
+    if(cfg.layers>=7){
+      /* 第 4 关：再加 6 张，四处小塔加高，压叠更密 */
+      [{x:0.9,y:1.2},{x:4.1,y:1.2},{x:2.5,y:0.4}].forEach(base=>{
+        slots.push({x:base.x,y:base.y,z:3});
+        slots.push({x:base.x,y:base.y,z:4});
       });
     }
 
