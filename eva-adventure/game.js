@@ -81,7 +81,8 @@ function render() {
   if (!n) { console.error('missing node', state.node); return; }
 
   const epNum = parseEp(n.ep);
-  const pct = n.ep === '尾声' ? 100 : (epNum ? Math.min(97, Math.round(epNum / 26 * 100)) : 2);
+  // 目前开放到水天使战，共三段：序 / 第 1 集 / 第 2 集
+  const pct = n.ending ? 100 : (epNum ? Math.min(96, Math.round(epNum / 3 * 100)) : 2);
   $('progFill').style.width = pct + '%';
 
   $('epTag').textContent = n.ep || '';
