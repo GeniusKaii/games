@@ -9,13 +9,22 @@
   /* ------------------------------------------------------------
    * 关卡难度
    *   槽位统一 9 格：3 格用于三消，6 个备用位
-   *   难度靠「图案种类」和「牌堆密度」给，不靠压缩槽位
+   *   难度靠「图案种类」和「牌堆密度」给
+   *   L2 = 原第 4 关的密度，之后逐关加塔
    * ---------------------------------------------------------- */
   const LEVELS = [
-    { layers: 0, kinds: 8,  tray: 9, tools: { undo:3, shuffle:2, remove:1 } },
-    { layers: 3, kinds: 14, tray: 9, tools: { undo:2, shuffle:1, remove:1 } },
-    { layers: 5, kinds: 17, tray: 9, tools: { undo:1, shuffle:1, remove:0 } },
-    { layers: 7, kinds: 20, tray: 9, tools: { undo:1, shuffle:1, remove:0 } },
+    /* 51 张：只有底牌 + 一层浮牌，用来熟悉规则 */
+    { kinds: 8,  tray: 9, wing1:false, wing2:false, towerA:false, towerB:false, towerC:false, towerD:false, towerE:false,
+      tools: { undo:3, shuffle:2, remove:1 } },
+    /* 72 张：原第 4 关的密度，约 13% 通过 */
+    { kinds: 20, tray: 9, wing1:true,  wing2:true,  towerA:true,  towerB:true,  towerC:true,  towerD:false, towerE:false,
+      tools: { undo:2, shuffle:2, remove:1 } },
+    /* 78 张：再叠一层塔 */
+    { kinds: 20, tray: 9, wing1:true,  wing2:true,  towerA:true,  towerB:true,  towerC:true,  towerD:true,  towerE:false,
+      tools: { undo:1, shuffle:2, remove:1 } },
+    /* 84 张：顶部再压七张 */
+    { kinds: 21, tray: 9, wing1:true,  wing2:true,  towerA:true,  towerB:true,  towerC:true,  towerD:true,  towerE:true,
+      tools: { undo:1, shuffle:1, remove:1 } },
   ];
 
   let tiles=[],tray=[],history=[],level=1,total=0,locked=false,audio=null,muted=false,tools={undo:3,shuffle:2,remove:1};
@@ -35,35 +44,57 @@
     /* 第二层：3 张 */
     [{x:1.5,y:2.1},{x:2.5,y:2.1},{x:3.5,y:2.1}].forEach(p=>slots.push({...p,z:2}));
 
-    /* 第 1 关的温和加层 */
-    if(level>1){for(let i=0;i<3;i++)slots.push({x:1.5+i,y:3.25,z:1})}
-    if(level>2){for(let i=0;i<3;i++)slots.push({x:1.5+i,y:.35,z:1})}
+    /* 上下两排浮牌（L2 起） */
+    if(cfg.wing1){for(let i=0;i<3;i++)slots.push({x:1.5+i,y:3.25,z:1})}
+    if(cfg.wing2){for(let i=0;i<3;i++)slots.push({x:1.5+i,y:.35,z:1})}
 
-    /* 第 2 关起：加独立小高堆，互不压叠。
-       总数必须能被 3 整除（第1关51 + 第2关加层3 = 54，需加 6 张 → 60）。 */
-    if(cfg.layers>=3){
-      /* 两个 2 层塔（4张）+ 两张孤立压牌（2张）= 6 张 */
+    /* 塔 A/B：两侧 4 层高塔（L2 起） */
+    if(cfg.towerA){
       [{x:0.9,y:1.2},{x:4.1,y:1.2}].forEach(base=>{
         slots.push({x:base.x,y:base.y,z:1});
         slots.push({x:base.x,y:base.y,z:2});
-      });
-      slots.push({x:2.5,y:4.6,z:1});
-      slots.push({x:2.5,y:0.4,z:1});
-    }
-    if(cfg.layers>=5){
-      /* 第 3 关再加 3 张：一个三层塔 */
-      [{x:2.5,y:4.6}].forEach(base=>{
-        slots.push({x:base.x,y:base.y,z:2});
-        slots.push({x:base.x,y:base.y,z:3});
-        slots.push({x:base.x,y:base.y,z:0});
-      });
-    }
-    if(cfg.layers>=7){
-      /* 第 4 关：再加 6 张，四处小塔加高，压叠更密 */
-      [{x:0.9,y:1.2},{x:4.1,y:1.2},{x:2.5,y:0.4}].forEach(base=>{
         slots.push({x:base.x,y:base.y,z:3});
         slots.push({x:base.x,y:base.y,z:4});
       });
+    }
+    /* 孤立压牌两张（L2 起） */
+    if(cfg.towerB){
+      slots.push({x:2.5,y:4.6,z:1});
+      slots.push({x:2.5,y:0.4,z:1});
+    }
+    /* 中央三层塔（L2 起） */
+    if(cfg.towerC){
+      slots.push({x:2.5,y:4.6,z:2});
+      slots.push({x:2.5,y:4.6,z:3});
+      slots.push({x:2.5,y:4.6,z:0});
+    }
+    /* L3 起再叠一层 */
+    if(cfg.towerD){
+      [{x:0.9,y:1.2},{x:4.1,y:1.2}].forEach(base=>{
+        slots.push({x:base.x,y:base.y,z:5});
+      });
+      /* 再补 4 张，拉开和 L2 的差距 */
+      [{x:1.0,y:3.6},{x:4.0,y:3.6}].forEach(b=>{
+        slots.push({x:b.x,y:b.y,z:1});
+        slots.push({x:b.x,y:b.y,z:2});
+      });
+    }
+    /* L4 起顶部再压七张 */
+    if(cfg.towerE){
+      [{x:2.5,y:0.4},{x:2.5,y:4.6},{x:2.5,y:2.1}].forEach(p=>{
+        slots.push({x:p.x,y:p.y,z:6});
+        slots.push({x:p.x,y:p.y,z:7});
+      });
+      slots.push({x:1.0,y:3.6,z:3});
+    }
+
+    /* 保证总数是 3 的倍数 */
+    const rem = slots.length % 3;
+    if(rem !== 0){
+      const extras = [
+        {x:0.4,y:0.4,z:0},{x:4.6,y:0.4,z:0},{x:0.4,y:4.6,z:0},
+      ];
+      for(let i=0;i<3-rem && i<extras.length;i++) slots.push(extras[i]);
     }
 
     return slots;
