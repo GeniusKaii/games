@@ -1,18 +1,16 @@
 /* ============================================================
  * EVA 文字冒险 · 剧情总入口
  *
- * 目前开放到水天使战斗结束（第 1 集 + 第 2 集）。
- * 之后的剧情已冻结，文件保留但不再接入。
+ * 序 + 第 1 集（使徒袭来）+ 第 2 集（明日香 + 水天使战）→ 结局
+ * 后续剧情已冻结在 story/_frozen/，暂不接入。
  * ============================================================ */
 
-import { NODES as EP00 } from './story/ep00.js';
-import { NODES as EP01 } from './story/ep01.js';
-import { NODES as EP02_END } from './story/ep02-end.js';
+import { NODES as ACT1 } from './story/ep00.js';
+import { NODES as ACT2 } from './story/ep02-end.js';
 
 export const NODES = {
-  ...EP00,
-  ...EP01,
-  ...EP02_END,
+  ...ACT1,
+  ...ACT2,
 };
 
 /* 起始节点 */
