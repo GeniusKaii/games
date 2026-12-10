@@ -1,22 +1,16 @@
 /* ============================================================
  * EVA 文字冒险 · 剧情总入口
  *
- * 序 + 第 1 集（使徒袭来）+ 第 2 集（明日香 + 水天使战）→ 结局
- * 后续剧情已冻结在 story/_frozen/，暂不接入。
+ * 第一章：四个人（真嗣 / 绫波丽 / 明日香 / 你）
+ * 起点 = 明日香来之前；终点 = 水天使战后的天台
  * ============================================================ */
 
-import { NODES as ACT1 } from './story/ep00.js';
-import { NODES as ACT2 } from './story/ep02-end.js';
+import { NODES as CH1 } from './story/ch1.js';
 
-export const NODES = {
-  ...ACT1,
-  ...ACT2,
-};
+export const NODES = { ...CH1 };
 
-/* 起始节点 */
 export const START = 'start';
 
-/* 三条倾向线在界面上的名字 */
 export const AXES = {
   sync: '同行',
   nerv: '知情',
